@@ -597,6 +597,9 @@ function renderChat(scroll){
   if(scroll !== false) box.scrollTop = box.scrollHeight;
 }
 function pushMsg(who, v, silent){
+  if(who === 'ai' && v){
+    v = String(v).replace(/[「『]/g, '“').replace(/[」』]/g, '”');
+  }
   msgs.push({who:who, v:v, t:stamp()});
   try{ localStorage.setItem('ht_szw_v2', JSON.stringify(msgs.slice(-160))); }catch(e){}
   if(!silent) renderChat();
