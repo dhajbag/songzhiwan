@@ -580,6 +580,10 @@ function stamp(){
   const d = new Date();
   return ('0'+d.getHours()).slice(-2) + ':' + ('0'+d.getMinutes()).slice(-2);
 }
+function normQuotes(v){
+  if(!v) return v;
+  return String(v).replace(/[「『]/g, '“').replace(/[」』]/g, '”');
+}
 function renderChat(scroll){
   const box = $('#msgs');
   if(!msgs.length && !BUSY){
@@ -590,7 +594,7 @@ function renderChat(scroll){
     '<div class="msg ' + (m.who === 'ai' ? 'ai' : (m.who === 'sys' ? 'sys' : 'me')) + '">' +
       '<div class="who">' + (m.who === 'me' ? '你' : (m.who === 'sys' ? '系统' : '宋知晚')) +
       ' · ' + esc(m.t || '') + '</div>' +
-      '<div class="bub">' + esc(m.v) + '</div>' +
+      '<div class="bub">' + esc(normQuotes(m.v)) + '</div>' +
     '</div>'
   ).join('') + (BUSY ? '<div class="msg ai"><div class="who">宋知晚 · 正在写</div>' +
     '<div class="bub"><span class="typing">…</span></div></div>' : '');
